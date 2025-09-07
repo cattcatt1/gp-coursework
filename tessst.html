@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Daily Mews | Humanity's biggest discovery</title>
+  <link rel="icon" type="image/x-icon" href="favicondailymews.png">
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4faff;          /* soft sky background */
+      --card-bg: #ffffff;     /* crisp white cards */
+      --ink: #1a2a44;         /* deep ink text */
+      --muted: #60738c;       /* muted cool gray-blue */
+      --accent: #6ea8ff;      /* sky blue accent */
+      --accent-hover: #4e92f0;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Merriweather', serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Header / Nav */
+    .topbar {
+      background: linear-gradient(135deg, #cfe8ff, #a6d4ff, #d8edff);
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand h1 {
+      font-family: 'Gaegu', cursive;
+      margin: 0;
+      font-size: 2.2rem;
+      color: var(--ink);
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    nav {
+      margin-left: auto;
+      display: flex;
+      gap: 18px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Sections */
+    main { padding: 24px 16px; }
+    section { display: none; }
+    section.active { display: block; }
+
+    /* Cards / Articles */
+    .card {
+      background: var(--card-bg);
+      padding: 28px;
+      margin: 0 auto 20px auto;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      width: 100%;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    /* Quote Box */
+    .quote-box {
+      background: #eef6ff;
+      border-left: 6px solid var(--accent);
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 6px;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .quote-box span {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    /* Comments */
+    .comments { margin-top: 24px; }
+
+    .comment {
+      background: #f1f7ff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .comment img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .comment strong { color: var(--accent); }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .comment-form input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    .comment-form button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .comment-form button:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Subscribe */
+    .subscribe {
+      background: linear-gradient(180deg, #eaf4ff, #ffffff);
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      margin-top: 24px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .subscribe input {
+      padding: 10px;
+      width: 70%;
+      border-radius: 20px;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    .subscribe button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subscribe button:hover {
+      background: var(--accent-hover);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      border-top: 1px solid rgba(0,0,0,0.1);
+      margin-top: 30px;
+    }
+
+    .latest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .latest-grid .card {
+      width: 100%;
+      padding: 16px 20px;
+    }
+
+    .latest-grid .card img {
+      width: 100%;
+      height: 200px; 
+      object-fit: cover; 
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Contact Card Styles */
+    .contact-card h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .contact-subtext {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-card form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-card label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .contact-card input,
+    .contact-card textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.15);
+      font-family: inherit;
+      font-size: 1rem;
+      resize: none;
+    }
+
+    .contact-card button {
+      padding: 12px;
+      border-radius: 25px;
+      border: none;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .contact-card button:hover {
+      transform: scale(1.03);
+      background: linear-gradient(90deg, var(--accent-hover), var(--accent));
+    }
+
+    .graph-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.graph-section img {
+  flex: 1;
+  max-width: 55%;
+  border-radius: 8px;
+}
+
+.graph-text {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.graph-text h3 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+  <div class="container brand">
+    <img src="lightmode_logodailymews.png" alt="The Daily Mews">
+    <div>
+      <h1>The Daily Mews</h1>
+      <p class="tagline">Credible. Comprehensive. Cat-centric.</p>
+    </div>
+
+    <div style="margin-left:auto; display:flex; flex-direction:column; align-items:flex-end;">
+      <nav>
+        <a onclick="showTab('home')">Home‎ ‎ 🏠︎</a>
+        <a onclick="showTab('latest')">Latest News‎ ‎ ↗</a>
+        <a onclick="showTab('about')">About Us‎ ‎ 🕮</a>
+        <a onclick="showTab('contact')">Contact‎ ‎ ☏</a>
+      </nav>
+      <small style="color:var(--muted); margin-top:6px;">August 4, 2025</small>
+    </div>
+  </div>
+</div>
+
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="active">
+      <div class="card">
+       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--muted); margin-bottom:6px;">
+        <span>BREAKING NEWS</span>
+        <span>By: tls123 • 9 hours ago</span>
+      </div>
+
+        <h2>NASA Discovers Rainbow Cats on Exoplanet K2-18b - But There's A Shocking Twist...</h2>
+        <p><em>Could this discovery shape the world as we know it?</em></p>
+        <img src="rainbow_image.png" alt="rainbow cats">
+        <p>On <strong>Friday, August 1</strong>, a team of astronomers from <strong>NASA</strong> reported the remarkable discovery of feline-like organisms on the distant exoplanet <strong>K2-18b</strong> (<a href="wawanews_sitee.html" target="blank"><u>Find out more</u></a>), for which scientists have been on the lookout for signs of life. This exoplanet, orbiting the red dwarf star <strong>K2-18</strong>, around <em>124 light-years</em> away in the constellation <strong>Leo</strong>, has attracted scientists’ attention due to its atmospheric similarities with our home planet, Earth, and the high possibility of supporting life. However, until now, scientists have only been able to speculate what forms life there might take.</p>
+
+        <p>Recent observations from the new <strong>HyperSpaceX telescope</strong>, created by <em>Dr. J. Fiddlesticks</em> and team, suggest that K2-18b is home to creatures that resemble Earth’s domestic cat (<a href="https://www.britannica.com/animal/cat" target="blank"><em>Felis catus</em></a>). While these exoplanetary creatures bear striking physical similarities, they possess unique and unprecedented biological adaptations from the typical cat. Eyewitness reports from the team of scientists describe their fur as <strong>iridescent</strong>, refracting light in unique rainbow patterns as they move around on the exoplanet. In addition, some of them have also been shown to have vibrant and conspicuous <strong>pink silk ribbons</strong>, often located on the forehead, neck, or even paws of these creatures.</p>
+
+        <p>Several of these “cats” have even appeared capable of emitting concentrated, far-travelling beams of light from their irises. Although cats on Earth can reflect light from their eyes, these exoplanetary creatures seem adapted and are able to <strong>control the distance, colour, and intensity</strong> of the <em>'laser-like projections'</em> shooting out from their eyes. Due to their unique appearance, they cannot be confirmed to be related to cats, and have been temporarily named <strong><em>Xipe</em></strong> or are called "rainbow cats" by scientists before further technological advancements allow researchers to get a sample of their DNA and determine whether these creatures truly are the same as the domestic cat.</p>
+
+        <img src="newstweet.png">
+
+        <p style="color:lightslategrey"><i>Found from the official social media account of Y. Hogwash from a globally recognized news company, UWAAA DAILY</i></p>
+        <div class="quote-box">
+          <p>"It almost feels as if these cats are not just a discovery, but a key left behind. 
+          The key to unlocking the doors to who we are and what we could become."</p>
+          <span>- Dr. J. Fiddlesticks, during an <a href="transcript.pdf" target="blank">exclusive interview</a>, on August 7, 2025</span>
+        </div>
+
+        <p>However, the telescope’s <strong>high-resolution imaging</strong> didn’t just confirm the environment of this distant exoplanet; it revealed something far more <strong><em>morbid and disturbing</em></strong> than scientists could have ever anticipated. Buried near the surface of the exoplanet were <u>human bones and skeletal remains</u>. This discovery was not only appalling to many scientists because this exoplanet was hailed as one of the <strong>most habitable planets in the galaxy</strong>, but also because it suggests that something once lived here… <em>a long time ago</em>.</p>
+
+        <p>Strange <strong>crystals and rocks with engravings</strong> were also discovered during the inspection of the burial sites near the skeletal remains. These crystals appeared to have an <strong>intricate and uniform geometrical appearance</strong>, with strange engravings that resembled <em>ancient texts on Earth</em>. Scientists speculate that these markings could be some form of <u>communication of the past inhabitants</u> living on exoplanet <strong>K2-18b</strong>, or the result of these rainbow cats pawing and scratching around in the burial sites.</p>
+
+        <img src="crystalcat.png">
+
+        <p style="color:lightslategrey"><i>Telescope images of rainbow cats, skeletal remains (left), strange glowing silver crystal (right)</i></p>
+      
+
+        <p>At some point, researchers documented a strange event where a rainbow cat approached one of these crystals. The patterns seemed to faintly glow in response to the creature approaching. This could be the result of their <strong>iridescent fur</strong> reflecting off the crystals, but scientists also hypothesise that these stones could be reacting to the presence of these creatures. This theory is plausible as the patterns were not glowing in a random colour attributed by their rainbow fur, but rather, they were glowing in a <strong><u>bright, shiny silver colour</u></strong>.</p>
+
+        <p>Repeated investigations prove that this discovery is, in fact, not an anomaly, but <strong><em>terrifying evidence</em></strong> that proves there is something mysterious behind the origins of these rainbow cats. If human beings had truly once thrived there, the first question we would ask would naturally be: <em>what happened to them?</em> As of right now, the dominant and only species on that planet appears to be these whimsical rainbow cats with high intelligence. At first glance, they seem to be truly harmless and even playful. Yet with all this evidence, could this really be their true nature? Or are these cats hiding a <strong>deeper, more alarming secret</strong>?</p>
+
+
+        <div class="graph-section">
+          <img src="exoplanetcatsyay.png" alt="graph">
+          <div class="graph-text">
+          <h3>Over 60% of scientists worldwide are seriously concerned about these cats</h3>
+           <p>Many researchers are worry about the unusual traits of these cats, and the skeletal remains found on the exoplanet. They come to a conclusion that further research is indeed necessary to accurately deem the threat level of these cats.</p>
+           <small style="color:var(--muted)">- statistics from a global survey conducted by the Scientific Research Advancement Instituition (SRAI)</small>
+          </div>
+        </div>
+
+        <p>There remain countless <b>unanswered questions</b> surrounding these mysterious <i>rainbow cats</i> and their survival. If they are the sole species inhabiting this distant exoplanet, where do these <u>carnivorous creatures</u> get their sustenance? This raises many unsettling possibilities that their diets are connected to the <b>missing inhabitants</b> and the extinction of all past species on this planet. Until scientists are able to find more conclusive evidence, the question of the <i>origins</i> of these peculiar cats and the unfortunate fate of <b>K2-18b’s past inhabitants</b> will remain a mystery, one that may hold <u>disturbing answers</u> humanity as a whole may not be fully prepared to face.</p>
+      
+      </div>
+      <div class="comments">
+        <h3>Reader Comments</h3>
+
+        <div class="comment">
+          <img src="yuri_jesus.png" alt="pfp">
+          <div><strong>yuri_jesus</strong>: wow! after 33550336 bajillion years extraterrestrial life has finally been found and its cats?!?!?!?</div>
+        </div>
+
+        <div class="comment">
+          <img src="biyoo_pfp.png" alt="pfp">
+          <div><strong>imyoojoonghyuk</strong>: oh my god! i can't believe it! rainbow cats??!!</div>
+        </div>
+
+        <div id="new-comments"></div>
+
+        <form class="comment-form" onsubmit="addComment(event)">
+          <input type="text" id="comment-input" placeholder="Write a comment..." required>
+          <button type="submit">Post</button>
+        </form>
+      </div>
+
+      <div class="subscribe">
+        <h3>Subscribe 😽</h3>
+        <p>Get the best daily cat news in your inbox!</p>
+        <form onsubmit="event.preventDefault(); alert('You are now subscribed! 😻');">
+          <input type="email" placeholder="Email address" required>
+          <br>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LATEST -->
+    <section id="latest">
+      <h2>Latest News</h2>
+      <div class="latest-grid">
+        <div class="card">
+          <h3>French Baker Accidentally Teaches Cat to Make Croissant</h3>
+          <img src="https://www.mashed.com/img/gallery/tiktoks-cat-chef-is-the-cutest-thing-youll-see-all-day/l-intro-1651169924.jpg">
+        </div>
+        <div class="card">
+          <h3>Singaporean Cat Predicts Stock Market Through Tail Flicks</h3>
+          <img src="https://preview.redd.it/tlp4g78zm6j31.jpg?width=3300&format=pjpg&auto=webp&s=8e5304774794b3f4e9df6095941872424c50f2fe">
+        </div>
+        <div class="card">
+          <h3>Scientists Claim People Who Eat Radishes Everyday Turn Into Cats</h3>
+          <img src="radishmeow.png">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+  <div class="card">
+    <h2>About The Daily Mews</h2>
+    <p><em>Greetings from The Daily Mews, your most reliable source of cat related news!</em></p>
+
+    <p>The Daily Mews was established in 2023 by a group of journalists and cat lovers with the sole purpose of providing the most <strong>thorough, trustworthy, and feline-focused</strong> news from all around the world (and occasionally even from space).</p>
+
+    <div class="quote-box">
+      <p>"Our aim is simple: to make the world well-informed of the remarkable, and sometimes ridiculous, deeds performed by cats."</p>
+      <span>- The Daily Mews Editorial Team</span>
+    </div>
+
+    <h3 style="margin-bottom:4px">What We Write About</h3>
+    <ul style="margin-top:4px">
+      <li>Science and research: the most recent findings on intergalactic cat colonies, health, and behavior in cats.</li>
+      <li>Culture: cats in art, literature, memes, and daily life.</li>
+      <li>Community: worldwide cat events, touching rescues, and reader stories.</li>
+    </ul>
+
+    <h3 style="margin-bottom:4px">Our Vision</h3>
+    <p style="margin-top:4px">
+      At The Daily Mews, we believe that cats are more than just pets; they are our companions, and let's face it, the universe's supreme overlords. Our goal is to keep our readers informed and entertained while highlighting their contributions to humanity.</p>
+
+    <h3 style="margin-bottom:4px">Join the Team</h3>
+    <p style="margin-top:4px">
+      Contributions from fellow cat-lovers and curious minds are always welcome. Whether your expertise lies in science, culture, or storytelling, there will always be a place for your voice at <em>The Daily Mews
+    </p>
+
+    <p style="text-align:right; margin-top:25px;">
+      <em>Thank you for reading, sharing, and being a huge part of our journey to expand the world's understanding of our dear feline friends.</em>
+    </p>
+  </div>
+</section>
+
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="card contact-card">
+        <h2>Contact Us</h2>
+        <p class="contact-subtext">Have a tip, a story, or just want to say hi? 
+          Drop us a message! (•˕ •マ.ᐟ</p>
+
+        <form onsubmit="event.preventDefault(); alert('Message sent! ദ്ദി/ᐠ｡‸｡ᐟ\\ ');">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your name" required>
+
+          <label>Email Address</label>
+          <input type="email" placeholder="Enter your email address" required>
+
+          <label>Your Message</label>
+          <textarea placeholder="Type your message here..." rows="5" required></textarea>
+
+          <button type="submit">Send Message ᓚ₍⑅^..^₎♡</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 The Daily Mews - All rights reserved.
+  </footer>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll("main section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    const randomUsers = [
+      {name: "whoremembers", avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3X-FH0ofDqnsOuFcUsngb2pw3YzvM0aGWrA&s"},
+      {name: "diddlydoo", avatar: "https://i.redd.it/rm5trt03a5861.jpg"},
+      {name: "dumpling_sakuya", avatar: "https://pbs.twimg.com/media/GxBDTtYbUAA1NiD.jpg"},
+      {name: "ArbitraryBeing", avatar: "https://preview.redd.it/clown-to-clown-communication-v0-41pm57mc6ore1.jpg?width=640&crop=smart&auto=webp&s=624e38d3f368c7deec0e9c53c4ddd21a0b08c84b"},
+      {name: "Hitman113comingforyou", avatar: "https://i.pinimg.com/originals/f6/83/8d/f6838dc1bdbd120d05cee91d6248002b.gif"}
+    ];
+
+    function addComment(e) {
+      e.preventDefault();
+      const input = document.getElementById("comment-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const user = randomUsers[Math.floor(Math.random() * randomUsers.length)];
+
+      const comment = document.createElement("div");
+      comment.classList.add("comment");
+      comment.innerHTML = `
+        <img src="${user.avatar}" alt="pfp">
+        <div><strong>${user.name}</strong>: ${text}</div>
+      `;
+
+      document.getElementById("new-comments").prepend(comment);
+
+      input.value = "";
+    }
+  </script>
+</body>
+</html>

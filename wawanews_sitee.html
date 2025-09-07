@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The WAWA Times: An extraordinary discovery made by scientists!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="wawanews2.png">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #0a0f1f; /* deep dark blue */
+      color: #dbe6ff;
+    }
+
+    header {
+      background: url("https://i.pinimg.com/736x/cd/16/2a/cd162a0027937e42b7bb6d72cb60c6ae.jpg") no-repeat center center/cover;
+      padding: 45px 20px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,30,0.6); /* dark overlay so text pops */
+    }
+
+    header h1, header p {
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      font-weight: 600;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-weight: 300;
+      color: #c7d9ff;
+    }
+
+    main {
+      display: flex;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+      gap: 20px;
+    }
+
+    article {
+      flex: 3;
+      background-color: #141a33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    article h2 {
+      margin-top: 0;
+      color: #ffffff;
+    }
+
+    article .byline {
+      font-size: 0.9em;
+      color: #a3b4e0;
+      margin-bottom: 15px;
+    }
+
+    article img, article video {
+      width: 100%;
+      border-radius: 15px;
+      margin: 15 px 0;
+    }
+
+    aside {
+      flex: 1;
+      background-color: #141a33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    aside h3 {
+      color: #ffffff;
+      margin-top: 0;
+      font-weight: 600;
+    }
+
+    aside ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    aside li {
+      margin-bottom: 15px;
+    }
+
+    aside a {
+      color: #9cb3ff;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    aside a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .quote-box {
+      background: #1c2447;
+      border-left: 5px solid #9cb3ff;
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      font-style: italic;
+      color: #e0e8ff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    aside img {
+      width: 100%;
+      height: auto;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+    }
+
+    .aside-divider {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(to right, #ffffff,#9cb3ff, transparent);
+      margin: 20px 0;
+    }
+
+    form {
+      margin-top: 10px;
+    }
+
+    form input[type="email"] {
+      padding: 8px;
+      width: 57%;
+      border: 1px solid #9cb3ff;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background-color: #0a0f1f;
+      color: #dbe6ff;
+      font-family: inherit;
+    }
+
+    form button {
+      background: linear-gradient(135deg, #9cb3ff, #6a82fb);
+      border: none;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    form button:hover {
+      background: linear-gradient(135deg, #6a82fb, #9cb3ff);
+    }
+
+    footer {
+      background-color: #0d1330;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+      color: #7f8ecb;
+      margin-top: 30px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>The WAWA Times</h1>
+  <p>Bringing You News at Light Speed - With Stories That Are Out of This World ~</p>
+</header>
+
+<main>
+  <article>
+    <h2>NASA Discovers New Exoplanet - Could This Be The New Earth?</h2>
+    <p class="byline">By Mr Jigglesticks | Published: February 2, 2025</p>
+    
+    <img src="planetimagetgreat.jpeg" alt="exoplanet image">
+
+    <p>On <b>January 4, 2025</b>, scientists announced the discovery of a new planet that bears striking similarities to our own world, Earth. This planet, renamed <b>K2-18b</b>, orbits the cool red dwarf star <b>K2-18</b> in the constellation <b>Leo</b>, located <i>124 light-years</i> away from Earth. Roughly twice the size of Earth and more than eight times its mass, this exoplanet sits in the supposed <i>‘habitable zone’</i>, the region around a star where temperatures could allow liquid water to exist.</p>
+
+    <p>K2-18b was first discovered by 
+      <a href="https://science.nasa.gov/mission/kepler/" target="blank" style="color: #c7d9ff"><b><u>NASA’s Kepler Space Telescope</u></b></a> 
+      using the transit method to detect the planet by the slight dimming of its host star's light as K2-18b passed in front. These observations revealed the planet’s size but offered little information about its atmosphere. Only with later investigations using the 
+      <a href="https://science.nasa.gov/mission/webb/" target="_blank" style="color: #c7d9ff"><b><u>James Webb Telescope (JWST)</u></b></a>
+      were scientists able to study its atmospheric composition, leading to this recent breakthrough discovery.</p>
+  
+    <p>Scientists have classified K2-18b as a <i>'sub-Neptune'</i> or <i>'super-Earth,'</i> categories that describe planets larger than Earth but smaller than Neptune, a size range that does not exist in our solar system. K2-18b has captured scientists’ attention since it may belong to a rare class of planets known as <i>Hycean</i> planets, planets with <i>hydrogen-rich atmospheres</i> and <i>globally encompassing oceans.</i></p>
+
+    <p>What makes this discovery so surprising is the type of star K2-18b orbits. Its star, <b>K2-18</b>, is a <i>cool red dwarf</i>, and is <b>significantly smaller, cooler and dimmer</b> than our Sun. It is approximately <i>half</i> of the Sun’s mass and has a surface temperature of around 3,460K, only about 60% of the Sun’s 5.772K. Red dwarf stars are notoriously known to produce a lot of radiation, frequently in the form of flares and lash-outs, which are conditions often hostile to life.</p>
+
+    <img src="comparisonplanet.png" alt="exoplanet image">
+
+    <p>In addition to that, planets orbiting a red dwarf star have to be closer to lie in the <i>‘habitable zone’</i>, as they are much smaller. Despite the turbulent conditions, K2-18b appears to be able to maintain a <i>stable atmosphere</i> potentially capable of supporting life and liquid water, challenging many existing assumptions about red dwarfs.</p>
+
+    <p>Data collected from the <b><u>James Webb Space Telescope</u></b>, the most powerful and complex telescope ever launched into space, has revealed the presence of <b>methane</b> and <b>carbon dioxide</b> in the atmosphere of K2-18b. Just as striking is the apparent absence of <b>ammonia</b>. Scientists note that ammonia is <i>highly soluble in water</i>, a detail that strengthens the case for a <b>water-rich environment</b> on this alien world.</p>
+    
+    <iframe height="461" width="820"
+            src="https://www.youtube.com/embed/sPRr4DgMTxI?si=FjJYL-iU4pjezMTT" 
+            title="YouTube video player" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+    </iframe>
+
+    <p>Preliminary data even suggests unclear traces of a molecule called <b>dimethyl sulfide (DMS)</b> on the exoplanet. On Earth, DMS is almost uniquely produced by marine phytoplankton, which are microscopic, plant-like organisms responsible for more than 45% of global photosynthesis. While this information is uncertain, the possibility has ignited hope among researchers. If verified, this makes DMS a <b>potential biosignature</b> (a sign of life) in exoplanet K2-18b. However, scientists are also still investigating non-biological processes that could produce DMS on other planets.</p>
+  
+    <p>According to astronomers, the next phase of research will likely focus on confirming the atmospheric signals and ascertaining whether <b>DMS, carbon dioxide, and methane</b> are present as suggested by initial data. NASA plans to conduct follow-up observations using the James Webb Telescope over the following months, and computers will be programmed to simulate the planet’s atmosphere to determine whether K2-18b offers an environment where life could develop.</p>
+  
+    <p>K2-18b now joins a burgeoning list of planets thought to be habitable to mankind, such as <b>Proxima Centauri b, Gliese 667Cc, and Kepler-186f</b>. If confirmed to be habitable, K2-18b would expand our definition of what kinds of planets could support life, and prove that it isn’t necessary to have <i>Earth-like conditions for biological life to thrive.</i></p>
+  
+    <p><strong>This advancement could mark a huge turning point in the search for exoplanetary life, and open the doors of possibilities that we may not be able to fully comprehend.</strong></p>
+  
+    <blockquote class="quote-box">
+      <p>"Decades from now, we may look back at this point in time and recognize it was when the living universe came within reach," - Professor Nikku Madhusudhan from Cambridge's Institute of Astronomy, who lead the research on exoplanet K2-18b.</p>
+    </blockquote>
+  
+</article>
+  <aside>
+    <h3>More Space Stories  ★彡</h3>
+    <ul>
+      <li>
+        <a href="#">UFO Spotted Above New York City at 3AM</a>
+        <img src="ufo.jpg" alt="alien UFO" height="100">
+    </li>
+    <li>
+        <a href="#">Scientists Have Found Ways To Alter the Gas of Saturn</a>
+        <img src="https://images.stockcake.com/public/7/c/1/7c16eb92-679d-4a9c-8d26-56513e2c2391_large/majestic-saturn-glows-stockcake.jpg">
+    </li>
+      <li>
+        <a href="#">The Sun Officially Decides To Take Next Thursday Off</a>
+        <img src="https://st4.depositphotos.com/3842881/20348/i/450/depositphotos_203480486-stock-illustration-render-cute-island-parasol-coconut.jpg">
+    </li>
+      <li>
+        <a href="#">Uranus Turned Pink For A Minute - Scientists Are Incredibly Confused</a>
+        <img src="https://www.nasa.gov/wp-content/uploads/2023/03/1920px-astronomers_image_lowest-mass_exoplanet_around_a_sun-like_star.jpg">
+    </li>
+    </ul>
+
+    <hr class="aside-divider">
+
+    <div class="extra-space">
+      <p style="color:#9cb3ff;margin-bottom: 2px;">Click Below to Get A Visual Representation of K2-18b!  ˖ִ ࣪⚝₊ ⊹˚</p>
+      <a href="https://science.nasa.gov/exoplanet-catalog/k2-18-b/" target="blank">
+      <img src="k2-18bimage.jpg" alt="hyperlink image">
+      </a>
+    </div>
+
+    <hr class="aside-divider">
+
+    <h3 style="margin-bottom:3px">Subscribe To Us ⋆｡°✩</h3>
+      <p style="margin-top:3px">Get the latest space news delivered straight to your inbox!</p>
+      <form onsubmit="event.preventDefault(); alert('You Have Officially Subscribed! Welcome aboard! ᯓ★');">
+        <input type="email" placeholder="Enter your email" class="subscribe-input" required>
+        <button type="submit" class="subscribe-btn">Subscribe</button>
+      </form>
+
+      <hr class="aside-divider">
+
+  </aside>
+</main>
+
+<footer>
+  © 2025 The WAWA Times | All Rights Reserved | Bringing You Astronomy News Since 2014
+</footer>
+
+</body>
+</html>
